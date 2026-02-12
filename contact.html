@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   
   <!-- Primary Meta Tags -->
-  <title>Contact Erisable Safaris | Book Your Namibia Adventure</title>
+  <title>Contact Erisable Safaris | +264 81 459 9505 | WhatsApp Bookings | Windhoek, Namibia</title>
   <meta name="description" content="Contact Erisable Safaris to book your Namibia adventure. WhatsApp, email, or call us for custom safari tours, vehicle rentals, and travel planning.">
   <meta name="keywords" content="contact namibia safari, book safari namibia, safari inquiry, namibia tour booking">
   
@@ -41,10 +41,10 @@
     "name": "Erisable Safaris & Tours",
     "description": "Premium Namibia safari experiences and guided tours",
     "url": "https://erisablesafaris.com",
-    "telephone": "+264-XXX-XXXX",
+    "telephone": "+264 81 459 9505",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Your Street Address",
+      "streetAddress": "22 Wecke Street, Windhoek",
       "addressLocality": "Windhoek",
       "addressRegion": "Khomas",
       "postalCode": "0000",
@@ -91,7 +91,7 @@
       <p>Get in touch to start planning your Namibian adventure. We're here to help!</p>
     </section>
 
-    <p>Prefer WhatsApp? Click the button. Want to email? Use the form. You can also message us on Instagram.</p>
+    <p class="contact-intro">Prefer WhatsApp? Click the button. Want to email? Use the form. You can also message us on Instagram.</p>
 
     <div class="contact-grid">
       <div class="contact-card">
@@ -113,90 +113,67 @@
       </div>
     </div>
 
-   <!-- Replace your booking-form sections with this -->
-
-<section class="booking-form">
-  <h2>Send Us a Message</h2>
-  <form id="emailForm" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="d9c51d90-9cf6-43a8-9d60-af3de04fbab6">
-    <input type="hidden" name="subject" value="New Message from Erisable Safaris Website">
-    <input type="hidden" name="from_name" value="Erisable Safaris Website">
-    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-    
-    <label>Full name *<input name="name" required></label>
-    <label>Email *<input name="email" type="email" required></label>
-    <label>Phone number <input name="phone"></label>
-    <label>Subject
-      <select name="inquiry_type" required>
-        <option value="">Select a subject</option>
-        <option value="tour-inquiry">Tour Inquiry</option>
-        <option value="booking">Booking</option>
-        <option value="custom-tour">Custom Tour Request</option>
-        <option value="vehicle-rental">Vehicle Rental</option>
-        <option value="general">General Question</option>
-        <option value="other">Other</option>
-      </select>
-    </label>
-    <label>Message *<textarea name="message" rows="5" required></textarea></label>
-    
-    <div class="form-status" id="form-status"></div>
-    
-    <button class="btn" type="submit">Send Message</button>
-  </form>
-</section>
-
-<section class="booking-form">
-  <h2>Quick Booking Form</h2>
-  <form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
-    <input type="hidden" name="access_key" value="d9c51d90-9cf6-43a8-9d60-af3de04fbab6">
-    <input type="hidden" name="subject" value="New Booking Request - Erisable Safaris">
-    <input type="hidden" name="from_name" value="Erisable Safaris Website">
-    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-    
-    <label>Full name *<input name="name" required></label>
-    <label>Email *<input name="email" type="email" required></label>
-    <label>WhatsApp number *<input name="phone" required></label>
-    <label>Tour interested in 
-      <select name="tour" required>
-        <option value="">Select a tour</option>
-        <option value="sandwich-harbour">Sandwich Harbour</option>
-        <option value="sossusvlei">Sossusvlei & Deadvlei</option>
-        <option value="kolmanskop">Kolmanskop Ghost Town</option>
-        <option value="etosha">Etosha Wildlife Safari</option>
-        <option value="skeleton-coast">Skeleton Coast</option>
-        <option value="custom">Custom Tour</option>
-      </select>
-    </label>
-    <label>Preferred travel dates <input name="travel_dates" type="text"></label>
-    <label>Number of travelers <input name="travelers" type="number" min="1"></label>
-    <label>Special requests <textarea name="special_requests"></textarea></label>
-    
-    <div class="form-status" id="booking-form-status"></div>
-    
-    <button class="btn" type="submit">Send Request</button>
-  </form>
-</section>
-
+    <!-- Contact Message Form -->
     <section class="booking-form">
-      <h2>Quick Booking Form</h2>
-      <form id="bookingForm" onsubmit="handleBooking(event)">
-        <label>Full name <input name="name" required></label>
-        <label>Email <input name="email" type="email" required></label>
-        <label>WhatsApp number <input name="phone" required></label>
-        <label>Tour interested in 
-          <select name="tour">
-            <option value="">Select a tour</option>
-            <option value="sandwich-harbour">Sandwich Harbour</option>
-            <option value="sossusvlei">Sossusvlei & Deadvlei</option>
-            <option value="kolmanskop">Kolmanskop Ghost Town</option>
-            <option value="etosha">Etosha Wildlife Safari</option>
-            <option value="skeleton-coast">Skeleton Coast</option>
-            <option value="custom">Custom Tour</option>
+      <h2>Send Us a Message</h2>
+      <form id="emailForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d9c51d90-9cf6-43a8-9d60-af3de04fbab6">
+        <input type="hidden" name="subject" value="New Message from Erisable Safaris Website">
+        <input type="hidden" name="from_name" value="Erisable Safaris Website">
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+        
+        <label>Full name *<input name="name" required></label>
+        <label>Email *<input name="email" type="email" required></label>
+        <label>Phone number <input name="phone"></label>
+        <label>Subject
+         <select name="inquiry_type" required style="color: #000000 !important;">
+            <option value="">Select a subject</option>
+            <option value="tour-inquiry" style="color: #000000;">Tour Inquiry</option>
+            <option value="booking" style="color: #000000;">Booking</option>
+            <option value="custom-tour" style="color: #000000;">Custom Tour Request</option>
+            <option value="vehicle-rental" style="color: #000000;">Vehicle Rental</option>
+            <option value="general" style="color: #000000;">General Question</option>
+            <option value="other" style="color: #000000;">Other</option>
           </select>
         </label>
-        <label>Preferred travel dates <input name="dates" type="text"></label>
+        <label>Message *<textarea name="message" rows="5" required></textarea></label>
+        
+        <div class="form-status" id="form-status"></div>
+        
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="booking-form">
+      <h2>Quick Booking Form</h2>
+      <form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d9c51d90-9cf6-43a8-9d60-af3de04fbab6">
+        <input type="hidden" name="subject" value="New Booking Request - Erisable Safaris">
+        <input type="hidden" name="from_name" value="Erisable Safaris Website">
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+        
+        <label>Full name *<input name="name" required></label>
+        <label>Email *<input name="email" type="email" required></label>
+        <label>WhatsApp number *<input name="phone" required></label>
+        <label>Tour interested in 
+          <select name="tour" required style="color: black !important;">
+              <option value="">Select a tour</option>
+              <option value="sandwich-hour" style="color: black;">Sandwich Harbour</option>
+              <option value="sossusvlei" style="color: black;">Sossusvlei & Deadvlei</option>
+              <option value="kolmanskop" style="color: black;">Kolmanskop Ghost Town</option>
+              <option value="etosha" style="color: black;">Etosha Wildlife Safari</option>
+              <option value="skeleton-coast" style="color: black;">Skeleton Coast</option>
+              <option value="custom" style="color: black;">Custom Tour</option>
+          </select>
+          </select>
+        </label>
+        <label>Preferred travel dates <input name="travel_dates" type="text"></label>
         <label>Number of travelers <input name="travelers" type="number" min="1"></label>
-        <label>Special requests <textarea name="message"></textarea></label>
+        <label>Special requests <textarea name="special_requests"></textarea></label>
+        
+        <div class="form-status" id="booking-form-status"></div>
+        
         <button class="btn" type="submit">Send Request</button>
       </form>
     </section>
@@ -230,6 +207,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
-
-

@@ -1,9 +1,26 @@
+# Erisable Safaris & Tours - Optimized robots.txt for Maximum SEO
+
 User-agent: *
 Allow: /
+Allow: /images/
+Allow: /styles.css
+Allow: /script.js
 
 # Sitemap location
-Sitemap: https://erisablesafaris.netlify.app/sitemap.xml
+Sitemap: https://erisablesafaris.com/sitemap.xml
 
-# Disallow admin pages (if you add them later)
-# Disallow: /admin/
-# Disallow: /private/
+# Allow all major search engine bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /images/
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /

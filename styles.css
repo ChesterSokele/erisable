@@ -820,6 +820,542 @@ textarea.form-control {
   gap: 10px;
 }
 
+/* ========== SELECT BOX FIX - BLACK TEXT ========== */
+.booking-form select {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    border: 2px solid #1a472a !important;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231a472a'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.5em;
+    padding-right: 3rem;
+}
+
+.booking-form select:hover {
+    border-color: #2d5a3b !important;
+}
+
+.booking-form select:focus {
+    border-color: #ffd700 !important;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3) !important;
+}
+
+.booking-form select option {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    padding: 12px !important;
+    font-size: 1rem !important;
+}
+
+.booking-form select option:hover {
+    background-color: #f0f0f0 !important;
+    color: #1a472a !important;
+}
+
+.booking-form select option:checked {
+    background-color: #1a472a !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* For Firefox */
+@-moz-document url-prefix() {
+    .booking-form select {
+        color: #000000;
+        text-shadow: none;
+    }
+}
+
+/* For WebKit browsers */
+.booking-form select::-webkit-scrollbar {
+    width: 10px;
+}
+
+.booking-form select::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.booking-form select::-webkit-scrollbar-thumb {
+    background: #1a472a;
+    border-radius: 5px;
+}
+
+.booking-form select::-webkit-scrollbar-thumb:hover {
+    background: #2d5a3b;
+}
+
+/* Remove the pulse animation on focus since we're using solid background */
+.booking-form select:focus {
+    animation: none !important;
+}
+
+/* Add to styles.css */
+.trust-bar {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 3px solid var(--green);
+  padding: 12px 0;
+}
+
+.trust-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.trust-logo {
+  height: 50px;
+  width: auto;
+}
+
+.trust-text {
+  font-size: 0.95rem;
+  color: var(--black);
+}
+
+.trust-text strong {
+  color: var(--brown);
+  display: block;
+  font-size: 1.1rem;
+}
+
+.trust-badges-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.mini-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: #555;
+  font-weight: 500;
+}
+
+.mini-badge i {
+  color: var(--green);
+}
+
+@media (max-width: 768px) {
+  .trust-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .trust-badge {
+    flex-direction: column;
+  }
+  
+  .trust-badges-list {
+    justify-content: center;
+  }
+}
+/* ========== FORM STYLES ========== */
+.contact-intro {
+    text-align: center;
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.booking-form {
+    background: linear-gradient(135deg, #1a472a 0%, #2d5a3b 100%);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.booking-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #e8b954, #ffd700);
+}
+
+.booking-form h2 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.booking-form form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+    position: relative;
+}
+
+.booking-form label {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.booking-form label:focus-within {
+    color: #ffd700;
+}
+
+.booking-form label[required]::after {
+    content: " *";
+    color: #ff6b6b;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin-top: 0.25rem;
+    box-sizing: border-box;
+}
+
+.booking-form input::placeholder,
+.booking-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    outline: none;
+    border-color: #ffd700;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+}
+
+.booking-form input:hover,
+.booking-form select:hover,
+.booking-form textarea:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* SELECT BOX STYLES - FIXED FOR VISIBILITY */
+.booking-form select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd700'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.5em;
+    padding-right: 3rem;
+    cursor: pointer;
+    color: white; /* Selected value text color */
+}
+
+/* Dropdown options - visible on all browsers */
+.booking-form select option {
+    background-color: #1a472a; /* Dark green background */
+    color: white; /* White text */
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+}
+
+.booking-form select option:hover,
+.booking-form select option:focus,
+.booking-form select option:checked {
+    background-color: #2d5a3b; /* Lighter green */
+    color: #ffd700; /* Gold text */
+}
+
+/* For WebKit browsers (Chrome, Safari) */
+.booking-form select::-webkit-scrollbar {
+    width: 8px;
+}
+
+.booking-form select::-webkit-scrollbar-track {
+    background: #1a472a;
+}
+
+.booking-form select::-webkit-scrollbar-thumb {
+    background: #2d5a3b;
+    border-radius: 4px;
+}
+
+.booking-form select::-webkit-scrollbar-thumb:hover {
+    background: #3d6a4b;
+}
+
+.booking-form textarea {
+    min-height: 120px;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.booking-form .btn {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #e8b954 0%, #ffd700 100%);
+    color: #1a472a;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1rem;
+}
+
+.booking-form .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(232, 185, 84, 0.4);
+    background: linear-gradient(135deg, #ffd700 0%, #e8b954 100%);
+}
+
+.booking-form .btn:active {
+    transform: translateY(0);
+}
+
+/* Form status messages */
+.form-status {
+    grid-column: 1 / -1;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    display: none;
+    margin: 1rem 0;
+}
+
+.form-status.success {
+    background: rgba(46, 204, 113, 0.1);
+    color: #2ecc71;
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    display: block;
+}
+
+.form-status.error {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    display: block;
+}
+
+/* Contact Cards Grid */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+}
+
+.contact-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #e8e8e8;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.contact-card h3 {
+    color: #1a472a;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.contact-card p {
+    color: #666;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.contact-card .btn {
+    background: #1a472a;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.contact-card .btn:hover {
+    background: #2d5a3b;
+    transform: translateY(-2px);
+}
+
+/* Animation for form focus */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    animation: pulse 1.5s infinite;
+}
+
+/* Custom checkbox for hidden botcheck */
+.booking-form .hidden {
+    display: none !important;
+}
+
+/* Loading state for submit button */
+.booking-form .btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.booking-form .btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid rgba(26, 71, 42, 0.3);
+    border-top-color: #1a472a;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Error state for invalid fields */
+.booking-form input:invalid,
+.booking-form select:invalid,
+.booking-form textarea:invalid {
+    border-color: #ff6b6b;
+}
+
+.booking-form input:invalid:focus,
+.booking-form select:invalid:focus,
+.booking-form textarea:invalid:focus {
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .booking-form {
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+    }
+    
+    .booking-form form {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .booking-form h2 {
+        font-size: 1.5rem;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-card {
+        padding: 1.5rem;
+    }
+    
+    .contact-intro {
+        font-size: 1rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .booking-form {
+        padding: 1.25rem;
+        border-radius: 12px;
+    }
+    
+    .booking-form h2 {
+        font-size: 1.3rem;
+    }
+    
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+        padding: 0.75rem;
+    }
+    
+    .contact-card {
+        padding: 1.25rem;
+    }
+}
+
+/* Page Hero Styles */
+.page-hero {
+    text-align: center;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.page-hero h1 {
+    color: #1a472a;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.page-hero p {
+    color: #666;
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* For Firefox to ensure select visibility */
+@-moz-document url-prefix() {
+    .booking-form select {
+        color: white;
+        text-shadow: 0 0 0 #fff;
+    }
+    
+    .booking-form select option {
+        background-color: #1a472a;
+        color: white;
+    }
+}
 /* Tour Detail Pages */
 .tour-detail-grid { display: grid; grid-template-columns: 1fr 350px; gap: 40px; margin: 40px 0; }
 .tour-highlights, .tour-itinerary, .tour-includes { margin: 30px 0; padding: 25px; background: var(--white); border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
@@ -1039,5 +1575,303 @@ textarea.form-control {
   .btn-block {
     padding: 20px;
     font-size: 1.15rem;
+  }
+}
+
+
+
+/* ===========================================
+   TOURS PAGE SPECIFIC STYLES - ADD TO BOTTOM OF styles.css
+=========================================== */
+
+/* All Destinations Section */
+.all-destinations {
+  padding: 40px 0;
+}
+
+.all-destinations h2 {
+  color: var(--brown);
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.all-destinations > p {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+/* Destinations Grid - Already exists but ensuring it's complete */
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.destination-card {
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.destination-content {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.destination-content h3 {
+  color: var(--brown);
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.destination-content p {
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.destination-content .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Packages Promo Section */
+.packages-promo {
+  background: linear-gradient(135deg, var(--brown), var(--dark-brown));
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.packages-promo h3 {
+  color: white;
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+}
+
+.packages-promo p {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.packages-promo .flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.packages-promo .btn-outline {
+  border-color: white;
+  color: white;
+}
+
+.packages-promo .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* How It Works Section */
+.how-it-works {
+  background: var(--sand);
+  padding: 40px;
+  border-radius: 10px;
+  margin-top: 40px;
+}
+
+.how-it-works h2 {
+  color: var(--brown);
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.how-it-works .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.step-card {
+  background: var(--white);
+  padding: 30px 25px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: var(--brown);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+  margin: 0 auto 20px;
+}
+
+.step-card h3 {
+  color: var(--brown);
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.step-card p {
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Packages Comparison */
+.packages-comparison {
+  margin-top: 40px;
+}
+
+.comparison-card {
+  background: linear-gradient(135deg, var(--brown), var(--dark-brown));
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.comparison-card h3 {
+  color: white;
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+}
+
+.comparison-card p {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.comparison-card .flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.comparison-card .btn-outline {
+  border-color: white;
+  color: white;
+}
+
+.comparison-card .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Contact CTA */
+.contact-cta {
+  text-align: center;
+  padding: 40px 0;
+  margin-top: 40px;
+}
+
+.contact-cta h2 {
+  color: var(--brown);
+  margin-bottom: 15px;
+  font-size: 2rem;
+}
+
+.contact-cta p {
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+/* Utility classes for tours page */
+.ml-1 {
+  margin-left: 1rem;
+}
+
+/* Responsive adjustments for tours page */
+@media (max-width: 992px) {
+  .destinations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .how-it-works .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .packages-promo .flex,
+  .comparison-card .flex {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .packages-promo .btn,
+  .comparison-card .btn {
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cta-buttons .btn {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 520px) {
+  .destinations-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .packages-promo,
+  .comparison-card,
+  .how-it-works {
+    padding: 20px;
+  }
+  
+  .how-it-works h2,
+  .contact-cta h2,
+  .all-destinations h2 {
+    font-size: 1.5rem;
   }
 }
