@@ -305,7 +305,7 @@ body { font-family: Inter, system-ui, sans-serif; color: var(--black); backgroun
 /* Footer */
 .site-footer { background: var(--black); color: #ddd; padding: 20px 0; margin-top: 28px; }
 .footer-grid { display: flex; gap: 18px; justify-content: space-between; }
-.footer-bottom { text-align: center; padding: 10px; color: #bbb; border-top: 1px solid #333; margin-top: 20px; }
+.footer-bottom { text-align: center; padding: 10px; color: #bebebe; border-top: 1px solid #333; margin-top: 20px; }
 
 .social-links { display: flex; gap: 15px; margin-top: 15px; }
 .social-links a {
@@ -951,7 +951,7 @@ textarea.form-control {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .trust-badge {
     flex-direction: column;
   }
