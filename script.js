@@ -35,20 +35,20 @@ function initMobileNavigation() {
 function initScrollHeader() {
   const header = document.querySelector('.site-header');
   if (!header) return;
-  
+
   let lastScrollY = window.scrollY;
   let ticking = false;
-  
+
   function updateHeader() {
     const scrollY = window.scrollY;
-    
+
     // Show header after scrolling down 100px
     if (scrollY > 100) {
       header.classList.add('visible');
     } else {
       header.classList.remove('visible');
     }
-    
+
     lastScrollY = scrollY;
     ticking = false;
   }

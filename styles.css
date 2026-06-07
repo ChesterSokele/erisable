@@ -224,11 +224,11 @@ body { font-family: Inter, system-ui, sans-serif; color: var(--black); backgroun
   width: 100%;
 }
 
-.slideshow { 
-  height: 70vh; 
-  min-height: 420px; 
-  display: flex; 
-  transition: transform 0.8s ease; 
+.slideshow {
+  height: 70vh;
+  min-height: 420px;
+  display: flex;
+  transition: transform 0.8s ease;
   position: relative;
   width: 100%;
 }
@@ -247,23 +247,23 @@ body { font-family: Inter, system-ui, sans-serif; color: var(--black); backgroun
   flex-shrink: 0; 
 }
 
-.slide::after { 
-  content: ''; 
-  position: absolute; 
-  top: 0; 
-  left: 0; 
-  width: 100%; 
-  height: 100%; 
-  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)); 
-  z-index: 1; 
+.slide::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4));
+  z-index: 1;
 }
 
-.hero-inner { 
-  position: relative; 
-  z-index: 2; 
-  background: rgba(0,0,0,0.3); 
-  padding: 40px; 
-  border-radius: 12px; 
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  background: rgba(0,0,0,0.3);
+  padding: 40px;
+  border-radius: 12px;
   backdrop-filter: blur(5px);
   max-width: 800px;
   margin: 0 auto;
@@ -305,7 +305,7 @@ body { font-family: Inter, system-ui, sans-serif; color: var(--black); backgroun
 /* Footer */
 .site-footer { background: var(--black); color: #ddd; padding: 20px 0; margin-top: 28px; }
 .footer-grid { display: flex; gap: 18px; justify-content: space-between; }
-.footer-bottom { text-align: center; padding: 10px; color: #bbb; border-top: 1px solid #333; margin-top: 20px; }
+.footer-bottom { text-align: center; padding: 10px; color: #bebebe; border-top: 1px solid #333; margin-top: 20px; }
 
 .social-links { display: flex; gap: 15px; margin-top: 15px; }
 .social-links a {
@@ -951,7 +951,7 @@ textarea.form-control {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .trust-badge {
     flex-direction: column;
   }
@@ -1356,6 +1356,110 @@ textarea.form-control {
         color: white;
     }
 }
+/* ========================================
+   VEHICLE CARDS (Self-Drive Page)
+======================================== */
+.cards {
+  display: grid;
+  gap: 24px;
+}
+
+.cards.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cards .card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.vehicle-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.vehicle-features span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--sand);
+  color: var(--brown);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.vehicle-features i {
+  color: var(--green);
+  font-size: 0.85rem;
+}
+
+/* Vehicle option radio buttons */
+.vehicle-options {
+  padding: 16px 20px;
+  border-top: 1px solid #eee;
+}
+
+.vehicle-options h4 {
+  color: var(--brown);
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.vehicle-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.vehicle-option:last-child {
+  border-bottom: none;
+}
+
+.vehicle-option input[type="radio"] {
+  margin-top: 4px;
+  accent-color: var(--brown);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.vehicle-option label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.vehicle-option label strong {
+  color: var(--black);
+  font-size: 0.95rem;
+}
+
+.vehicle-option label span {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .cards.grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards.grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Tour Detail Pages */
 .tour-detail-grid { display: grid; grid-template-columns: 1fr 350px; gap: 40px; margin: 40px 0; }
 .tour-highlights, .tour-itinerary, .tour-includes { margin: 30px 0; padding: 25px; background: var(--white); border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
