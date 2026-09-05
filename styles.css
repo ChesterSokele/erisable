@@ -891,19 +891,10 @@ textarea.form-control {
     animation: none !important;
 }
 
-/* Add to styles.css */
-.footer-sticker {
+.trust-bar {
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-radius: 14px;
-  padding: 14px 20px;
-  margin: 20px auto 0;
-  max-width: 1100px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-  transform: rotate(-1deg);
-}
-
-.footer-sticker .trust-content {
-  padding: 0;
+  border-bottom: 3px solid var(--green);
+  padding: 12px 0;
 }
 
 .trust-content {
