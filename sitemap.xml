@@ -123,7 +123,14 @@
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
   </url>
-  
+
+  <url>
+    <loc>https://erisablesafaris.com/faq.html</loc>
+    <lastmod>2026-09-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- LEGAL PAGES -->
   <url>
     <loc>https://erisablesafaris.com/privacy.html</loc>
