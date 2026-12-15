@@ -1,2 +1,32 @@
-# Redirect from Netlify subdomain to custom domain (when you get one)
-# https://erisablesafaris.netlify.app/* https://erisablesafaris.com/:splat 301!
+# Canonical URLs are extensionless (/packages, /package-horse-riding) and the home page is "/".
+# 301 every .html address to its clean equivalent so Google only sees one URL per page.
+/index.html            /                       301!
+/index                 /                       301!
+/about.html            /about                  301!
+/contact.html          /contact                301!
+/faq.html              /faq                    301!
+/gallery.html          /gallery                301!
+/packages.html         /packages               301!
+/tours.html            /tours                  301!
+/rentals.html          /rentals                301!
+/privacy.html          /privacy                301!
+/terms.html            /terms                  301!
+/package-14-day-namibia.html    /package-14-day-namibia     301!
+/package-lodge-camping.html     /package-lodge-camping      301!
+/package-camping-safari.html    /package-camping-safari     301!
+/package-luxury-safari.html     /package-luxury-safari      301!
+/package-self-drive.html        /package-self-drive         301!
+/package-guided-tour.html       /package-guided-tour        301!
+/package-horse-riding.html      /package-horse-riding       301!
+/package-family-adventure.html  /package-family-adventure   301!
+/package-fly-in-safari.html     /package-fly-in-safari      301!
+/package-tailor-made.html       /package-tailor-made        301!
+
+# Internal files that live in the repo but should not be served publicly
+/docs/*        /404.html   404!
+/scripts/*     /404.html   404!
+/README.txt    /404.html   404!
+
+# When the Netlify subdomain should forward to the custom domain, uncomment:
+# https://erisablesafaris.netlify.app/*  https://erisablesafaris.com/:splat  301!
+# https://www.erisablesafaris.com/*      https://erisablesafaris.com/:splat  301!

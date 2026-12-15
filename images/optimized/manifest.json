@@ -1,0 +1,303 @@
+{
+ "4x4-convoy-on-namib-sand-dunes": {
+  "h": 1440,
+  "src": "deca.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "4x4-parked-on-atlantic-beach-self-drive": {
+  "h": 1440,
+  "src": "selfdr.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "4x4-with-rooftop-tent-at-rock-campsite": {
+  "h": 650,
+  "src": "4x4.jpeg",
+  "w": 1000,
+  "widths": [
+   480,
+   800,
+   1000
+  ]
+ },
+ "campfire-flames-in-stone-fire-pit": {
+  "h": 1440,
+  "src": "camp2.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "campfire-night-safari-camp": {
+  "h": 1440,
+  "src": "camp.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "campsite-chairs-and-fire-pit-at-dusk": {
+  "h": 1440,
+  "src": "camp3.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "cape-fur-seals-on-the-skeleton-coast": {
+  "h": 683,
+  "src": "coc.jpg",
+  "w": 1024,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "child-watching-elephants-from-safari-vehicle": {
+  "h": 1119,
+  "src": "fam.jpg",
+  "w": 1920,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600,
+   1920
+  ]
+ },
+ "deadvlei-camelthorn-trees-at-sunset": {
+  "h": 720,
+  "src": "nau.jpg",
+  "w": 1280,
+  "widths": [
+   480,
+   800,
+   1200,
+   1280
+  ]
+ },
+ "deadvlei-dead-camelthorn-tree-namib-desert": {
+  "h": 1440,
+  "src": "desrt.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "erisable-safaris-logo": {
+  "h": 101,
+  "src": "logo.png",
+  "w": 132,
+  "widths": [
+   132
+  ]
+ },
+ "giraffe-and-horseback-riders-on-savanna": {
+  "h": 1046,
+  "src": "gira.jpeg",
+  "w": 1600,
+  "widths": [
+   480,
+   800,
+   1200,
+   1600
+  ]
+ },
+ "golden-grass-and-mountains-namib-desert": {
+  "h": 1440,
+  "src": "des.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "gravel-road-towards-spitzkoppe": {
+  "h": 344,
+  "src": "damara.jpg",
+  "w": 612,
+  "widths": [
+   480,
+   612
+  ]
+ },
+ "hilux-4x4-with-rooftop-tent-under-acacia": {
+  "h": 732,
+  "src": "standard.jpeg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "horseback-riders-watching-giraffes": {
+  "h": 533,
+  "src": "horse.jpeg",
+  "w": 800,
+  "widths": [
+   480,
+   800
+  ]
+ },
+ "light-aircraft-flying-over-namib-dunes": {
+  "h": 718,
+  "src": "flyin.jpeg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "luderitz-colonial-buildings-and-church": {
+  "h": 360,
+  "src": "lud.jpg",
+  "w": 540,
+  "widths": [
+   480,
+   540
+  ]
+ },
+ "namibia-tourism-board-registered-badge": {
+  "h": 240,
+  "src": "ntb-logo.jpeg",
+  "w": 240,
+  "widths": [
+   120,
+   240
+  ]
+ },
+ "quad-bikes-on-namib-dunes": {
+  "h": 1440,
+  "src": "bike.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "red-mesas-over-golden-grassland": {
+  "h": 408,
+  "src": "koa.jpg",
+  "w": 612,
+  "widths": [
+   480,
+   612
+  ]
+ },
+ "red-rock-canyon-with-river-bend": {
+  "h": 310,
+  "src": "fis.jpg",
+  "w": 465,
+  "widths": [
+   465
+  ]
+ },
+ "safari-lodge-thatched-entrance-namibia": {
+  "h": 1440,
+  "src": "lodge.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "spitzkoppe-rock-arch-at-sunset": {
+  "h": 408,
+  "src": "spits.jpg",
+  "w": 612,
+  "widths": [
+   480,
+   612
+  ]
+ },
+ "sunset-over-savanna-with-photographers": {
+  "h": 1440,
+  "src": "sun.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "sunset-reflected-in-river-northern-namibia": {
+  "h": 408,
+  "src": "cap.jpg",
+  "w": 612,
+  "widths": [
+   480,
+   612
+  ]
+ },
+ "swakopmund-colourful-colonial-facades": {
+  "h": 383,
+  "src": "swa.jpg",
+  "w": 612,
+  "widths": [
+   480,
+   612
+  ]
+ },
+ "travellers-on-dune-above-walvis-bay-lagoon": {
+  "h": 1440,
+  "src": "oce.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "tropic-of-capricorn-sign-namibia": {
+  "h": 1440,
+  "src": "trop.jpg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ },
+ "waterberg-plateau-sandstone-cliffs": {
+  "h": 408,
+  "src": "water.jpg",
+  "w": 612,
+  "widths": [
+   480,
+   612
+  ]
+ },
+ "white-4x4-safari-vehicle-beside-waterhole": {
+  "h": 720,
+  "src": "lux.jpeg",
+  "w": 1080,
+  "widths": [
+   480,
+   800,
+   1080
+  ]
+ }
+}

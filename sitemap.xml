@@ -1,149 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-  <!-- HOMEPAGE - Highest Priority -->
   <url>
     <loc>https://erisablesafaris.com/</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
-  <!-- MAIN CATEGORY PAGES - Very High Priority -->
   <url>
-    <loc>https://erisablesafaris.com/packages.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://erisablesafaris.com/packages</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/tours.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://erisablesafaris.com/tours</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
-  <!-- TOP PACKAGE PAGES -->
   <url>
-    <loc>https://erisablesafaris.com/package-14-day-namibia.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <loc>https://erisablesafaris.com/rentals</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-lodge-camping.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://erisablesafaris.com/about</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-camping-safari.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://erisablesafaris.com/gallery</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-luxury-safari.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://erisablesafaris.com/faq</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-self-drive.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://erisablesafaris.com/contact</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-guided-tour.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://erisablesafaris.com/privacy</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-horse-riding.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://erisablesafaris.com/terms</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-family-adventure.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://erisablesafaris.com/package-14-day-namibia</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-fly-in-safari.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://erisablesafaris.com/package-lodge-camping</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/package-tailor-made.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://erisablesafaris.com/package-camping-safari</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
-  <!-- SERVICE PAGES -->
   <url>
-    <loc>https://erisablesafaris.com/rentals.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <loc>https://erisablesafaris.com/package-luxury-safari</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/contact.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://erisablesafaris.com/package-self-drive</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/about.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://erisablesafaris.com/package-guided-tour</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/gallery.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.65</priority>
+    <loc>https://erisablesafaris.com/package-horse-riding</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-
   <url>
-    <loc>https://erisablesafaris.com/faq.html</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://erisablesafaris.com/package-family-adventure</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-
-  <!-- LEGAL PAGES -->
   <url>
-    <loc>https://erisablesafaris.com/privacy.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://erisablesafaris.com/package-fly-in-safari</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
   <url>
-    <loc>https://erisablesafaris.com/terms.html</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://erisablesafaris.com/package-tailor-made</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
-  
 </urlset>

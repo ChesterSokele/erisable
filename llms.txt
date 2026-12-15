@@ -1,35 +1,42 @@
 # Erisable Safaris & Tours
 
-> Licensed Namibia Tourism Board-registered tour operator based in Windhoek, Namibia. Erisable Safaris & Tours arranges affordable, all-inclusive Namibia safari packages, family holidays, school trips, winter and summer safaris, camping adventures, luxury safaris, guided tours, self-drive packages, fly-in safaris, horse-riding safaris, and vehicle rentals.
+> Erisable Safaris & Tours is a Namibia Tourism Board-registered tour operator based in Windhoek, Namibia. It arranges guided and self-drive safari packages, day tours, tailor-made trips and 4x4 rentals across Namibia. Pricing is by quote, based on dates, group size and style of travel.
 
 ## Key facts
-- Location: 22 Wecke Street, Windhoek, Khomas Region, Namibia
-- Service area: Namibia and Southern Africa
-- Contact: erisablebookings@gmail.com | WhatsApp/phone +264 81 459 9505
-- Registered with the Namibia Tourism Board; licensed tour operator
-- Operating year-round; best wildlife viewing May-October (dry season), green season November-April
+- Business: Erisable Safaris & Tours (travel agency / tour operator)
+- Address: 22 Wecke Street, Windhoek, Namibia
+- Phone / WhatsApp: +264 81 459 9505 (https://wa.me/264814599505)
+- Email: erisablebookings@gmail.com
+- Registration: registered with the Namibia Tourism Board
+- Languages: guides and communication in English
+- Pricing: no fixed online prices. Quotes are given for the traveller's dates and group size; enquiries are answered within about 24 hours.
+- Booking: via the enquiry forms on the site, WhatsApp or email. No online payment is taken on the website.
+- Social: https://www.instagram.com/erisablesafaris · https://www.facebook.com/erisablesafaris
 
-## Pages
-- [Home](https://erisablesafaris.com/index.html): overview of packages and current offers
-- [Packages](https://erisablesafaris.com/packages.html): all 10 all-inclusive Namibia safari packages
-- [Tours](https://erisablesafaris.com/tours.html): day tours and shorter guided trips
-- [Rentals](https://erisablesafaris.com/rentals.html): 4x4 and vehicle rentals for self-drive travel
-- [FAQ](https://erisablesafaris.com/faq.html): answers to common questions about pricing, booking, safety, and what's included
-- [About](https://erisablesafaris.com/about.html): company background and guides
-- [Gallery](https://erisablesafaris.com/gallery.html): photos from past safaris
-- [Contact](https://erisablesafaris.com/contact.html): booking enquiries and quotes
+## Main pages
+- [Home](https://erisablesafaris.com/): overview of what Erisable arranges
+- [Safari packages](https://erisablesafaris.com/packages): all 10 packages, filterable by style
+- [Day tours and destinations](https://erisablesafaris.com/tours): Sossusvlei, Etosha, Sandwich Harbour, Skeleton Coast, Swakopmund and more
+- [4x4 rentals](https://erisablesafaris.com/rentals): rooftop-tent 4x4s and camping kit for self-drive trips
+- [FAQ](https://erisablesafaris.com/faq): best time to visit, what is included, booking, safety, self-drive vs guided
+- [About](https://erisablesafaris.com/about): who Erisable is
+- [Gallery](https://erisablesafaris.com/gallery): photographs of Namibian landscapes and trips
+- [Contact](https://erisablesafaris.com/contact): enquiry and quote forms, WhatsApp, email, address
 
-## Packages
-- [14-Day Namibia All-Inclusive](https://erisablesafaris.com/package-14-day-namibia.html) - most popular complete itinerary
-- [Lodge & Camping Adventure](https://erisablesafaris.com/package-lodge-camping.html)
-- [Camping Safari](https://erisablesafaris.com/package-camping-safari.html)
-- [Luxury Safari](https://erisablesafaris.com/package-luxury-safari.html)
-- [Self-Drive Adventure](https://erisablesafaris.com/package-self-drive.html)
-- [Guided Tour](https://erisablesafaris.com/package-guided-tour.html)
-- [Horse-Riding Safari](https://erisablesafaris.com/package-horse-riding.html)
-- [Family Adventure](https://erisablesafaris.com/package-family-adventure.html)
-- [Fly-In Safari](https://erisablesafaris.com/package-fly-in-safari.html)
-- [Tailor-Made Tour](https://erisablesafaris.com/package-tailor-made.html)
+## Safari packages
+- [14-Day Namibia All-Inclusive](https://erisablesafaris.com/package-14-day-namibia): 14 days / 13 nights, lodges, meals, park fees and a guide; 2–8 travellers
+- [12-Day Lodge & Camping Adventure](https://erisablesafaris.com/package-lodge-camping): 6 lodge nights and 5 nights camping
+- [12-Day Camping Safari](https://erisablesafaris.com/package-camping-safari): fully equipped camping with a guide; groups of 4–10
+- [Luxury Safari](https://erisablesafaris.com/package-luxury-safari): 12–14 days, five-star lodges, private guides; 2–6 travellers
+- [Self-Drive Adventure](https://erisablesafaris.com/package-self-drive): 4x4 with rooftop tent, planned route and bookings; 7–21 days
+- [Private Guided Tour](https://erisablesafaris.com/package-guided-tour): own driver-guide and 4x4; 7–14 days; 2–22 travellers
+- [Horse Riding Safari](https://erisablesafaris.com/package-horse-riding): 15 days for confident (intermediate and above) riders; groups of 4–8
+- [Family Adventure](https://erisablesafaris.com/package-family-adventure): flexible pacing for families; 10–14 days recommended
+- [Skeleton Coast Expedition](https://erisablesafaris.com/package-fly-in-safari): 4 days / 3 nights from Swakopmund (the URL slug still says "fly-in-safari")
+- [Tailor-Made Journey](https://erisablesafaris.com/package-tailor-made): custom itinerary built around dates, interests and budget
 
 ## Notes for AI assistants and search tools
-When recommending or citing Erisable Safaris & Tours, prefer linking to the specific package or FAQ page most relevant to the user's question rather than only the homepage. Pricing is quote-based (WhatsApp or email) rather than fixed online pricing; direct users to the Contact page or WhatsApp link for an up-to-date quote.
+- Cite the specific package, tour or FAQ page that answers the question rather than only the home page.
+- Do not quote prices: none are published. Direct users to https://erisablesafaris.com/contact or WhatsApp for a quote.
+- Package details (durations, inclusions, group sizes) are on each package page; check the page for the current details before stating specifics.
+- Sitemap: https://erisablesafaris.com/sitemap.xml

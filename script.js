@@ -1,386 +1,239 @@
-// ===========================================
-// CORE UTILITIES
-// ===========================================
+/* Erisable Safaris & Tours — site behaviour (no dependencies).
+   Everything degrades gracefully: without JS the nav links, forms (native POST) and content all still work. */
+(function () {
+  'use strict';
 
-/**
- * Initialize mobile navigation toggle
- */
-function initMobileNavigation() {
-  const navToggles = document.querySelectorAll('.nav-toggle');
-  const navLinks = document.querySelectorAll('.nav-links');
-  
-  navToggles.forEach((toggle, index) => {
-    toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const links = navLinks[index];
-      links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  var doc = document;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || doc).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
+
+  doc.documentElement.classList.add('js');
+
+  /* ---------- Navigation ---------- */
+  function initNav() {
+    var header = $('.site-header');
+    var toggle = $('.nav__toggle');
+    var menu = $('#primary-menu');
+    if (!header) return;
+
+    function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 24); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (!toggle || !menu) return;
+    function setOpen(open, returnFocus) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.classList.toggle('is-open', open);
+      if (!open && returnFocus) toggle.focus();
+    }
+    toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) setOpen(false, true);
     });
-  });
-  
-  // Close menu when clicking outside
-  document.addEventListener('click', (e) => {
-    navLinks.forEach(links => {
-      if (links.style.display === 'flex' && 
-          !links.contains(e.target) && 
-          !Array.from(navToggles).some(toggle => toggle.contains(e.target))) {
-        links.style.display = 'none';
-      }
+    doc.addEventListener('click', function (e) {
+      if (menu.classList.contains('is-open') && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
     });
-  });
-}
-
-/**
- * Initialize scroll-based header visibility
- */
-function initScrollHeader() {
-  const header = document.querySelector('.site-header');
-  if (!header) return;
-
-  let lastScrollY = window.scrollY;
-  let ticking = false;
-
-  function updateHeader() {
-    const scrollY = window.scrollY;
-
-    // Show header after scrolling down 100px
-    if (scrollY > 100) {
-      header.classList.add('visible');
-    } else {
-      header.classList.remove('visible');
-    }
-
-    lastScrollY = scrollY;
-    ticking = false;
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', function () { setOpen(false); });
   }
-  
-  function requestTick() {
-    if (!ticking) {
-      window.requestAnimationFrame(updateHeader);
-      ticking = true;
-    }
+
+  /* ---------- Footer year ---------- */
+  function initYear() {
+    $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   }
-  
-  window.addEventListener('scroll', requestTick, { passive: true });
-  
-  // Initial check
-  updateHeader();
-}
 
-/**
- * Update copyright year in footer
- */
-function updateCopyrightYear() {
-  const yearElements = document.querySelectorAll('[id*="year"]');
-  const currentYear = new Date().getFullYear();
-  
-  yearElements.forEach(el => {
-    if (el.id.includes('year')) {
-      el.textContent = currentYear;
+  /* ---------- Reveal on scroll (content is visible by default; this only enhances) ---------- */
+  function initReveal() {
+    var items = $$('.reveal');
+    if (!items.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
     }
-  });
-}
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
 
-/**
- * Initialize Web3Forms submission handlers
- */
-function initWeb3Forms() {
-  const forms = document.querySelectorAll('form[action*="web3forms.com"]');
-  
-  forms.forEach(form => {
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      
-      const formData = new FormData(this);
-      const submitBtn = this.querySelector('button[type="submit"]');
-      const formStatus = this.querySelector('.form-status');
-      const originalBtnText = submitBtn.textContent;
-      
-      // Show sending status
-      if (formStatus) {
-        formStatus.textContent = 'Sending your message...';
-        formStatus.className = 'form-status sending';
-        formStatus.style.display = 'block';
-      }
-      
-      // Disable submit button
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
-      this.classList.add('form-loading');
-      
-      try {
-        const response = await fetch(this.action, {
-          method: 'POST',
-          body: formData,
-          headers: { 'Accept': 'application/json' }
+  /* ---------- Hero slider ---------- */
+  function initSlider() {
+    var root = $('[data-slider]');
+    if (!root) return;
+    var slides = $$('.slide', root);
+    if (slides.length < 2) return;
+    var current = 0, timer = null, paused = reduceMotion, userPaused = reduceMotion;
+    var count = $('[data-slider-count]', root);
+    var live = $('[data-slider-live]', root);
+    var pauseBtn = $('[data-slider-pause]', root);
+
+    function loadImage(slide) {
+      var img = $('img[data-src]', slide);
+      if (!img) return;
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src'); img.removeAttribute('data-srcset');
+    }
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) {
+        var active = n === current;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', String(!active));
+        if (active) s.removeAttribute('inert'); else s.setAttribute('inert', '');
+      });
+      loadImage(slides[current]);
+      loadImage(slides[(current + 1) % slides.length]);
+      if (count) count.textContent = (current + 1) + ' / ' + slides.length;
+    }
+    function tick() { show(current + 1); }
+    function start() { stop(); if (!paused && !userPaused) timer = setInterval(tick, 7000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    $('[data-slider-next]', root).addEventListener('click', function () { show(current + 1); start(); });
+    $('[data-slider-prev]', root).addEventListener('click', function () { show(current - 1); start(); });
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      pauseBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        pauseBtn.setAttribute('aria-pressed', String(userPaused));
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+        if (live) live.setAttribute('aria-live', userPaused ? 'polite' : 'off');
+        start();
+      });
+    }
+    root.addEventListener('mouseenter', function () { paused = true; stop(); });
+    root.addEventListener('mouseleave', function () { paused = false; start(); });
+    root.addEventListener('focusin', function () { paused = true; stop(); });
+    root.addEventListener('focusout', function () { paused = false; start(); });
+    doc.addEventListener('visibilitychange', function () { if (doc.hidden) stop(); else start(); });
+
+    var x0 = null;
+    root.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+    root.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); start(); }
+    });
+
+    show(0);
+    // preload remaining slides once the page has settled so they never compete with the LCP image
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
+    window.addEventListener('load', function () { idle(function () { slides.forEach(loadImage); }); });
+    start();
+  }
+
+  /* ---------- Package filter ---------- */
+  function initFilter() {
+    var buttons = $$('[data-filter]');
+    var cards = $$('[data-category]');
+    if (!buttons.length || !cards.length) return;
+    var status = $('[data-filter-count]');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var value = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = value === 'all' || card.getAttribute('data-category').split(/\s+/).indexOf(value) > -1;
+          card.hidden = !match;
+          if (match) shown++;
         });
-        
-        const result = await response.json();
-        
-        if (response.ok && result.success) {
-          // Success
-          if (formStatus) {
-            formStatus.textContent = 'Thank you! Your message has been sent. We\'ll get back to you soon.';
-            formStatus.className = 'form-status success';
-          }
-          
-          // Reset form
-          this.reset();
-          
-          // Auto-hide success message after 8 seconds
-          setTimeout(() => {
-            if (formStatus) formStatus.style.display = 'none';
-          }, 8000);
-        } else {
-          // Error
-          if (formStatus) {
-            formStatus.textContent = result.message || 'Sorry, there was an error sending your message. Please try again.';
-            formStatus.className = 'form-status error';
-          }
-          console.error('Form submission error:', result);
-        }
-      } catch (error) {
-        // Network error
-        if (formStatus) {
-          formStatus.textContent = 'Network error. Please check your connection and try again.';
-          formStatus.className = 'form-status error';
-        }
-        console.error('Network error:', error);
-      } finally {
-        // Re-enable submit button
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-        this.classList.remove('form-loading');
-      }
-    });
-  });
-}
-
-// ===========================================
-// COMPONENT INITIALIZERS
-// ===========================================
-
-/**
- * Create and add WhatsApp floating button
- */
-function initWhatsAppButton() {
-  if (document.querySelector('.whatsapp-float')) return;
-  
-  const whatsappButton = document.createElement('a');
-  whatsappButton.href = 'https://wa.me/+264814599505';
-  whatsappButton.className = 'whatsapp-float';
-  whatsappButton.target = '_blank';
-  whatsappButton.setAttribute('aria-label', 'Chat on WhatsApp');
-  whatsappButton.innerHTML = '<i class="fab fa-whatsapp"></i><span class="whatsapp-tooltip">Chat with us!</span>';
-  document.body.appendChild(whatsappButton);
-}
-
-/**
- * Initialize scroll animations
- */
-function initScrollAnimations() {
-  const animatedElements = document.querySelectorAll(
-    '.hero, .features, .tour-preview, .testimonials, ' +
-    '.tour-list, .rental-grid, .masonry, .contact-grid, ' +
-    '.booking-form, .page-hero, .about-grid, .icons-grid, ' +
-    '.rental-info, .feature, .card, .tour-item, ' +
-    '.rental-card, .contact-card, .gallery-item, .package-card'
-  );
-
-  if (!animatedElements.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  });
-
-  animatedElements.forEach(el => {
-    observer.observe(el);
-  });
-
-  // Add staggered animations
-  document.querySelectorAll('.feature, .card, .tour-item, .rental-card, .contact-card, .gallery-item, .package-card').forEach((el, index) => {
-    el.classList.add('scroll-animate');
-    if (index % 3 === 1) el.classList.add('delay-1');
-    if (index % 3 === 2) el.classList.add('delay-2');
-  });
-}
-
-/**
- * Initialize slideshow functionality
- */
-function initSlideshow() {
-  const slideshow = document.getElementById('slideshow');
-  if (!slideshow) return;
-  
-  const slides = Array.from(slideshow.children);
-  let currentSlide = 0;
-  let autoPlayInterval;
-  
-  function showSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
-    slideshow.style.transform = `translateX(-${currentSlide * 100}%)`;
-  }
-  
-  function nextSlide() {
-    showSlide(currentSlide + 1);
-  }
-  
-  function prevSlide() {
-    showSlide(currentSlide - 1);
-  }
-  
-  function startAutoPlay() {
-    autoPlayInterval = setInterval(nextSlide, 6000);
-  }
-  
-  function resetAutoPlay() {
-    clearInterval(autoPlayInterval);
-    startAutoPlay();
-  }
-  
-  // Event listeners
-  const nextBtn = document.getElementById('next');
-  const prevBtn = document.getElementById('prev');
-  
-  nextBtn?.addEventListener('click', () => {
-    nextSlide();
-    resetAutoPlay();
-  });
-  
-  prevBtn?.addEventListener('click', () => {
-    prevSlide();
-    resetAutoPlay();
-  });
-  
-  // Touch/swipe support
-  let touchStartX = 0;
-  let touchEndX = 0;
-  
-  slideshow.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  });
-  
-  slideshow.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-  });
-  
-  function handleSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartX - touchEndX;
-    
-    if (Math.abs(diff) > swipeThreshold) {
-      if (diff > 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
-      resetAutoPlay();
-    }
-  }
-  
-  // Initialize
-  showSlide(0);
-  startAutoPlay();
-  
-  // Pause on hover
-  slideshow.addEventListener('mouseenter', () => {
-    clearInterval(autoPlayInterval);
-  });
-  
-  slideshow.addEventListener('mouseleave', () => {
-    startAutoPlay();
-  });
-}
-
-/**
- * Initialize package filtering
- */
-function initPackageFilter() {
-  const filterButtons = document.querySelectorAll('.category-btn');
-  const packageCards = document.querySelectorAll('.package-card');
-  
-  if (!filterButtons.length || !packageCards.length) return;
-  
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      // Remove active class from all buttons
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      // Add active class to clicked button
-      button.classList.add('active');
-      
-      const filterValue = button.getAttribute('data-category');
-      
-      // Filter packages
-      packageCards.forEach(card => {
-        if (filterValue === 'all' || card.getAttribute('data-category').includes(filterValue)) {
-          card.style.display = 'block';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 10);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(20px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 300);
-        }
+        if (status) status.textContent = 'Showing ' + shown + (shown === 1 ? ' package' : ' packages');
       });
     });
-  });
-}
+  }
 
-// ===========================================
-// PAGE INITIALIZATION
-// ===========================================
+  /* ---------- Enquiry forms (Web3Forms; falls back to native POST without JS) ---------- */
+  function initForms() {
+    $$('form[data-enquiry]').forEach(function (form) {
+      var status = $('.form-status', form);
+      var submit = $('button[type="submit"]', form);
+      var dateInput = $('input[type="date"]', form);
+      if (dateInput) dateInput.min = new Date().toISOString().slice(0, 10);
+      var page = $('input[name="page_url"]', form);
+      if (page) page.value = location.href;
 
-/**
- * Initialize all page functionality
- */
-function initializePage() {
-  // Core utilities
-  initMobileNavigation();
-  initScrollHeader();
-  updateCopyrightYear();
-  initWeb3Forms();
-  initWhatsAppButton();
-  initScrollAnimations();
-  
-  // Page-specific components
-  initSlideshow();
-  initPackageFilter();
-  
-  // Handle SPA-like navigation
-  if (window.history.pushState) {
-    const originalPushState = history.pushState;
-    history.pushState = function() {
-      originalPushState.apply(this, arguments);
-      setTimeout(initializePage, 100);
-    };
-    
-    window.addEventListener('popstate', () => {
-      setTimeout(initializePage, 100);
+      function setStatus(kind, html) {
+        if (!status) return;
+        status.className = 'form-status is-visible is-' + kind;
+        status.innerHTML = html;
+      }
+      function validateField(el) {
+        var field = el.closest('.field');
+        var msg = '';
+        var v = (el.value || '').trim();
+        if (el.required && !v) msg = 'Please fill in this field.';
+        else if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = 'Please enter a valid email address.';
+        else if (el.type === 'tel' && v && v.replace(/\D/g, '').length < 7) msg = 'Please enter a valid phone / WhatsApp number.';
+        else if (el.type === 'number' && v && ((el.min && +v < +el.min) || (el.max && +v > +el.max))) msg = 'Please enter a number between ' + (el.min || 0) + ' and ' + (el.max || '…') + '.';
+        if (!field) return !msg;
+        field.classList.toggle('is-invalid', !!msg);
+        var err = $('.field__error', field);
+        if (err) err.textContent = msg;
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        return !msg;
+      }
+      var fields = $$('input:not([type=hidden]):not([type=checkbox]), select, textarea', form);
+      fields.forEach(function (el) {
+        el.addEventListener('blur', function () { if (el.value || el.closest('.field.is-invalid')) validateField(el); });
+        el.addEventListener('input', function () { if (el.closest('.field.is-invalid')) validateField(el); });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var firstBad = null;
+        fields.forEach(function (el) { if (!validateField(el) && !firstBad) firstBad = el; });
+        if (firstBad) { setStatus('error', 'Please check the highlighted fields and try again.'); firstBad.focus(); return; }
+        var label = submit ? submit.innerHTML : '';
+        if (submit) { submit.disabled = true; submit.textContent = 'Sending…'; }
+        setStatus('sending', 'Sending your enquiry…');
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.j.success) {
+              form.reset();
+              setStatus('success', 'Thank you — your enquiry has been sent. We reply within 24 hours; for anything urgent, message us on <a href="https://wa.me/264814599505">WhatsApp</a>.');
+            } else { throw new Error(res.j && res.j.message || 'failed'); }
+          })
+          .catch(function () {
+            setStatus('error', 'Sorry, we could not send that just now. Please <a href="https://wa.me/264814599505">message us on WhatsApp</a> or email <a href="mailto:erisablebookings@gmail.com">erisablebookings@gmail.com</a>.');
+          })
+          .then(function () { if (submit) { submit.disabled = false; submit.innerHTML = label; } });
+      });
     });
   }
-}
 
-// ===========================================
-// DOCUMENT READY
-// ===========================================
+  /* ---------- Gallery lightbox (native <dialog>) ---------- */
+  function initLightbox() {
+    var items = $$('[data-lightbox]');
+    var dlg = $('#lightbox');
+    if (!items.length || !dlg || typeof dlg.showModal !== 'function') return;
+    var img = $('img', dlg), cap = $('figcaption', dlg), idx = 0, opener = null;
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      var it = items[idx];
+      img.src = it.getAttribute('data-full'); img.alt = it.getAttribute('data-alt') || '';
+      cap.textContent = it.getAttribute('data-caption') || '';
+    }
+    items.forEach(function (it, i) {
+      it.addEventListener('click', function () { opener = it; show(i); dlg.showModal(); });
+    });
+    $('[data-lb-prev]', dlg).addEventListener('click', function () { show(idx - 1); });
+    $('[data-lb-next]', dlg).addEventListener('click', function () { show(idx + 1); });
+    $('[data-lb-close]', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    dlg.addEventListener('close', function () { img.removeAttribute('src'); if (opener) opener.focus(); });
+  }
 
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', initializePage);
-
-// Fallback for legacy browsers
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initializePage);
-} else {
-  initializePage();
-}
+  function init() { initNav(); initYear(); initReveal(); initSlider(); initFilter(); initForms(); initLightbox(); }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})();

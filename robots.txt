@@ -1,10 +1,8 @@
-# Erisable Safaris & Tours - Optimized robots.txt for Maximum SEO
+# Erisable Safaris & Tours - robots.txt
+# Everything public is crawlable (search engines and AI answer engines).
 
 User-agent: *
 Allow: /
-Allow: /images/
-Allow: /styles.css
-Allow: /script.js
 
 # Sitemap location
 Sitemap: https://erisablesafaris.com/sitemap.xml
