@@ -21,7 +21,7 @@ from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://erisablesafaris.com"
-ASSET_V = "20261223"          # bump when styles.css / script.js change (cache-busting query string)
+ASSET_V = "20261224"          # bump when styles.css / script.js change (cache-busting query string)
 PHONE_INTL = "+264814599505"
 PHONE_DISPLAY = "+264 81 459 9505"
 WA = "https://wa.me/264814599505"
@@ -80,11 +80,11 @@ HOME = H("Home", "/")
 PK = H("Packages", "/packages")
 PAGES = {
     "index": dict(path="/", type="home", nav=None, og="deadvlei-dead-camelthorn-tree-namib-desert", hero="deadvlei-dead-camelthorn-tree-namib-desert",
-        title="Namibia Safari Tours & Packages | Erisable Safaris",
+        title="Namibia Safari Tours & Packages 2027 | Erisable Safaris",
         desc="All-inclusive Namibia safari packages, private guided tours, self-drive trips and 4x4 rentals from Windhoek. Namibia Tourism Board-registered. Get a free quote.",
         crumbs=[]),
     "packages": dict(path="/packages", type="collection", nav="packages", og="deadvlei-camelthorn-trees-at-sunset", hero="deadvlei-camelthorn-trees-at-sunset",
-        title="Namibia Safari Packages & Holiday Tours | Erisable Safaris",
+        title="Namibia Safari Packages 2027 | Erisable Safaris",
         desc="Compare 10 Namibia safari packages: all-inclusive, lodge & camping, luxury, self-drive, guided, horse riding, family and tailor-made. Request a free quote.",
         crumbs=[HOME, ("Packages", "/packages")]),
     "tours": dict(path="/tours", type="tours", nav="tours", og="travellers-on-dune-above-walvis-bay-lagoon", hero="travellers-on-dune-above-walvis-bay-lagoon",
@@ -107,6 +107,10 @@ PAGES = {
         title="Namibia Safari FAQ: Costs, Best Time & Booking | Erisable",
         desc="Answers on Namibia safari costs, the best time to visit, what is included, visas, safety with children, self-drive vs guided trips and how to book.",
         crumbs=[HOME, ("FAQ", "/faq")]),
+    "best-time-to-visit-namibia": dict(path="/best-time-to-visit-namibia", type="guide", nav=None, og="child-watching-elephants-from-safari-vehicle", hero="child-watching-elephants-from-safari-vehicle",
+        title="Best Time to Visit Namibia in 2027 | Erisable Safaris",
+        desc="When to visit Namibia in 2027: seasons, Easter, summer, Thanksgiving and Christmas holiday periods, and which safari packages suit each.",
+        crumbs=[HOME, ("Best Time to Visit", "/best-time-to-visit-namibia")]),
     "contact": dict(path="/contact", type="contact", nav="contact", og="campsite-chairs-and-fire-pit-at-dusk", hero="campsite-chairs-and-fire-pit-at-dusk",
         title="Contact & Book a Namibia Safari | Erisable Safaris",
         desc="Request a quote for your Namibia safari by WhatsApp, email or enquiry form. Erisable Safaris, 22 Wecke Street, Windhoek. We reply within 24 hours.",
@@ -403,7 +407,7 @@ def header(meta):
 
 def footer(meta):
     pk = "\n".join(f'          <li><a href="{p}">{esc(n)}</a></li>' for n, p in FOOT_PACKAGES)
-    ex = "\n".join(f'          <li><a href="{p}">{n}</a></li>' for n, p in [("Home", "/"), ("Packages", "/packages"), ("Day Tours", "/tours"), ("Vehicle Rentals", "/rentals"), ("About", "/about"), ("Gallery", "/gallery"), ("FAQ", "/faq"), ("Contact", "/contact")])
+    ex = "\n".join(f'          <li><a href="{p}">{n}</a></li>' for n, p in [("Home", "/"), ("Packages", "/packages"), ("Day Tours", "/tours"), ("Vehicle Rentals", "/rentals"), ("Best Time to Visit", "/best-time-to-visit-namibia"), ("About", "/about"), ("Gallery", "/gallery"), ("FAQ", "/faq"), ("Contact", "/contact")])
     return f'''<footer class="site-footer on-dark">
   <div class="container footer-grid">
     <div class="footer-brand">
@@ -440,7 +444,7 @@ def footer(meta):
     </div>
   </div>
   <div class="container footer-bottom">
-    <span>© <span data-year>2026</span> Erisable Safaris &amp; Tours. All rights reserved.</span>
+    <span>© <span data-year>2027</span> Erisable Safaris &amp; Tours. All rights reserved.</span>
     <ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
   </div>
 </footer>'''
@@ -472,7 +476,7 @@ def build(slug, check=False):
                      f'<script src="/script.js?v={ASSET_V}" defer></script>', "</body>", "</html>", ""])
     return path, out, src
 
-LASTMOD = "2026-12-15"   # update when page content changes materially (honest lastmod; do not auto-bump)
+LASTMOD = "2026-12-21"   # update when page content changes materially (honest lastmod; do not auto-bump)
 
 def sitemap_xml():
     rows = []
