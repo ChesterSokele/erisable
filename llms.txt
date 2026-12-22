@@ -17,6 +17,7 @@
 - [Home](https://erisablesafaris.com/): overview of what Erisable arranges
 - [Safari packages](https://erisablesafaris.com/packages): all 10 packages, filterable by style
 - [Day tours and destinations](https://erisablesafaris.com/tours): Sossusvlei, Etosha, Sandwich Harbour, Skeleton Coast, Swakopmund and more
+- [Namibia tour map](https://erisablesafaris.com/namibia-tour-map): interactive map of the 16 destinations we arrange tours to, with the packages that visit each
 - [4x4 rentals](https://erisablesafaris.com/rentals): rooftop-tent 4x4s and camping kit for self-drive trips
 - [FAQ](https://erisablesafaris.com/faq): best time to visit, what is included, booking, safety, self-drive vs guided
 - [About](https://erisablesafaris.com/about): who Erisable is

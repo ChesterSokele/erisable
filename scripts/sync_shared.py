@@ -21,7 +21,7 @@ from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://erisablesafaris.com"
-ASSET_V = "20261224"          # bump when styles.css / script.js change (cache-busting query string)
+ASSET_V = "20261228"          # bump when styles.css / script.js change (cache-busting query string)
 PHONE_INTL = "+264814599505"
 PHONE_DISPLAY = "+264 81 459 9505"
 WA = "https://wa.me/264814599505"
@@ -107,6 +107,10 @@ PAGES = {
         title="Namibia Safari FAQ: Costs, Best Time & Booking | Erisable",
         desc="Answers on Namibia safari costs, the best time to visit, what is included, visas, safety with children, self-drive vs guided trips and how to book.",
         crumbs=[HOME, ("FAQ", "/faq")]),
+    "namibia-tour-map": dict(path="/namibia-tour-map", type="map", nav=None, og="golden-grass-and-mountains-namib-desert", hero="red-mesas-over-golden-grassland",
+        title="Namibia Tour Map: Safari Destinations | Erisable Safaris",
+        desc="Interactive map of Namibia tour destinations: Sossusvlei, Etosha, Skeleton Coast, Swakopmund, Fish River Canyon and more, with the trips that visit each.",
+        crumbs=[HOME, ("Tour Map", "/namibia-tour-map")]),
     "best-time-to-visit-namibia": dict(path="/best-time-to-visit-namibia", type="guide", nav=None, og="child-watching-elephants-from-safari-vehicle", hero="child-watching-elephants-from-safari-vehicle",
         title="Best Time to Visit Namibia in 2027 | Erisable Safaris",
         desc="When to visit Namibia in 2027: seasons, Easter, summer, Thanksgiving and Christmas holiday periods, and which safari packages suit each.",
@@ -267,7 +271,7 @@ def build_jsonld(slug, meta, main_soup):
     u = url(meta["path"])
     t = meta["type"]
     page_type = {"collection": "CollectionPage", "tours": "CollectionPage", "about": "AboutPage", "contact": "ContactPage",
-                 "faq": "FAQPage", "gallery": "CollectionPage"}.get(t, "WebPage")
+                 "faq": "FAQPage", "gallery": "CollectionPage", "map": "CollectionPage"}.get(t, "WebPage")
     page = {"@type": page_type, "@id": u + "#webpage", "url": u, "name": meta["title"], "description": meta["desc"],
             "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#organization"}}
     img_slug = meta.get("og")
@@ -298,14 +302,17 @@ def build_jsonld(slug, meta, main_soup):
         for a in main_soup.select("article.card h3 a"):
             items.append({"@type": "ListItem", "position": len(items) + 1, "name": text_of(a), "url": SITE + a["href"]})
         page["mainEntity"] = {"@type": "ItemList", "name": "Namibia safari packages", "numberOfItems": len(items), "itemListElement": items}
-    elif t == "tours":
+    elif t in ("tours", "map"):
         items = []
         for h in main_soup.select("#destinations article.card h3"):
             card = h.find_parent("article")
             desc = card.find("p")
-            items.append({"@type": "ListItem", "position": len(items) + 1,
-                          "item": {"@type": "TouristDestination", "name": text_of(h), "description": text_of(desc) if desc else ""}})
-        page["mainEntity"] = {"@type": "ItemList", "name": "Namibia destinations and day tours", "numberOfItems": len(items), "itemListElement": items}
+            dest = {"@type": "TouristDestination", "name": text_of(h), "description": text_of(desc) if desc else ""}
+            if card.get("data-lat"):   # only the map page carries coordinates
+                dest["geo"] = {"@type": "GeoCoordinates", "latitude": float(card["data-lat"]), "longitude": float(card["data-lon"])}
+                dest["url"] = u + "#" + card["id"]
+            items.append({"@type": "ListItem", "position": len(items) + 1, "item": dest})
+        page["mainEntity"] = {"@type": "ItemList", "name": "Namibia destinations and day tours" if t == "tours" else "Namibia tour destinations map", "numberOfItems": len(items), "itemListElement": items}
     elif t == "rentals":
         offers = []
         for h in main_soup.select("#vehicles article.card h3"):
@@ -407,7 +414,7 @@ def header(meta):
 
 def footer(meta):
     pk = "\n".join(f'          <li><a href="{p}">{esc(n)}</a></li>' for n, p in FOOT_PACKAGES)
-    ex = "\n".join(f'          <li><a href="{p}">{n}</a></li>' for n, p in [("Home", "/"), ("Packages", "/packages"), ("Day Tours", "/tours"), ("Vehicle Rentals", "/rentals"), ("Best Time to Visit", "/best-time-to-visit-namibia"), ("About", "/about"), ("Gallery", "/gallery"), ("FAQ", "/faq"), ("Contact", "/contact")])
+    ex = "\n".join(f'          <li><a href="{p}">{n}</a></li>' for n, p in [("Home", "/"), ("Packages", "/packages"), ("Day Tours", "/tours"), ("Vehicle Rentals", "/rentals"), ("Tour Map", "/namibia-tour-map"), ("Best Time to Visit", "/best-time-to-visit-namibia"), ("About", "/about"), ("Gallery", "/gallery"), ("FAQ", "/faq"), ("Contact", "/contact")])
     return f'''<footer class="site-footer on-dark">
   <div class="container footer-grid">
     <div class="footer-brand">

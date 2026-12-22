@@ -209,6 +209,31 @@
   }
 
   /* ---------- Gallery lightbox (native <dialog>) ---------- */
+  function initTourMap() {
+  /* Tour map: pins/chips show the matching destination card in the side panel; without JS the pins jump to the cards */
+  var tmap = document.querySelector('[data-tmap]');
+  if (tmap) {
+    var panel = tmap.querySelector('[data-tmap-panel]');
+    var pins = tmap.querySelectorAll('.pin[data-dest]');
+    var chips = tmap.querySelectorAll('button[data-dest]');
+    var show = function (slug, fromPin) {
+      var card = document.getElementById(slug);
+      if (!card) return;
+      var clone = card.cloneNode(true);
+      clone.removeAttribute('id'); clone.classList.remove('reveal'); clone.classList.add('is-visible');
+      panel.innerHTML = ''; panel.appendChild(clone);
+      var l = clone.querySelector('img[loading]'); if (l) l.loading = 'eager';
+      pins.forEach(function (p) { p.classList.toggle('is-active', p.dataset.dest === slug); });
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.dest === slug ? 'true' : 'false'); });
+      if (history.replaceState) history.replaceState(null, '', '#' + slug);
+      if (fromPin && window.matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+    pins.forEach(function (p) { p.addEventListener('click', function (e) { e.preventDefault(); show(p.dataset.dest, true); }); });
+    chips.forEach(function (c) { c.addEventListener('click', function () { show(c.dataset.dest, false); }); });
+    if (location.hash && document.getElementById(location.hash.slice(1)) && tmap.querySelector('[data-dest="' + location.hash.slice(1) + '"]')) show(location.hash.slice(1), false);
+  }
+  }
+
   function initLightbox() {
     var items = $$('[data-lightbox]');
     var dlg = $('#lightbox');
@@ -234,6 +259,6 @@
     dlg.addEventListener('close', function () { img.removeAttribute('src'); if (opener) opener.focus(); });
   }
 
-  function init() { initNav(); initYear(); initReveal(); initSlider(); initFilter(); initForms(); initLightbox(); }
+  function init() { initNav(); initYear(); initReveal(); initSlider(); initFilter(); initForms(); initLightbox(); initTourMap(); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

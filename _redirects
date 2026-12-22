@@ -22,6 +22,7 @@
 /package-fly-in-safari.html     /package-fly-in-safari      301!
 /package-tailor-made.html       /package-tailor-made        301!
 /best-time-to-visit-namibia.html  /best-time-to-visit-namibia  301!
+/namibia-tour-map.html  /namibia-tour-map  301!
 
 # Internal files that live in the repo but should not be served publicly
 /docs/*        /404.html   404!

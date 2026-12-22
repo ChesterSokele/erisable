@@ -499,3 +499,38 @@ table.compare tbody tr:last-child > * { border-bottom: 0; }
   .enquiry__head, .enquiry__body { padding-inline: 1.25rem; }
   .timeline .time { min-width: 0; }
 }
+
+/* ---------- 12. Tour map ---------- */
+.tmap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: start; }
+.tmap__map { position: sticky; top: 6.5rem; }
+.tmap__svg { display: block; width: 100%; height: auto; border-radius: var(--r-xl); box-shadow: var(--shadow-2, 0 20px 50px -24px rgba(27,22,18,.45)); }
+.tmap__sea { fill: #d9e7ea; }
+.tmap__land { fill: #ece4d2; stroke: #d3c6a8; stroke-width: 1; }
+.tmap__nam { fill: #f2dfb6; stroke: var(--clay); stroke-width: 1.6; stroke-linejoin: round; }
+.tmap__sea-label { fill: #5d7f8a; font: 600 13px var(--font-sans); letter-spacing: .3em; text-anchor: middle; text-transform: uppercase; }
+.tmap__note { margin-top: .6rem; font-size: var(--fs-sm); color: var(--muted); }
+.pin { cursor: pointer; outline: none; }
+.pin .hit { fill: transparent; }
+.pin .dot { fill: var(--clay); stroke: #fff; stroke-width: 2.5; transition: fill .2s, transform .2s; transform-box: fill-box; transform-origin: center; }
+.pin .num { fill: #fff; font: 700 13px var(--font-sans); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pin__label { opacity: 0; pointer-events: none; font: 650 14px var(--font-sans); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; dominant-baseline: central; transition: opacity .15s; }
+.pin:hover .dot, .pin:focus-visible .dot { fill: var(--ink); transform: scale(1.15); }
+.pin:hover .pin__label, .pin:focus-visible .pin__label, .pin.is-active .pin__label { opacity: 1; }
+.pin:focus-visible .dot { stroke: var(--gold); stroke-width: 4; }
+.pin.is-active .dot { fill: var(--gold); stroke: var(--ink); stroke-width: 3; transform: scale(1.25); }
+.pin.is-active .num { fill: var(--ink); }
+.pin--base path { fill: var(--savanna); stroke: #fff; stroke-width: 1.5; }
+.pin--base text { fill: var(--savanna); font: 700 13px var(--font-sans); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; dominant-baseline: central; }
+.tmap__chips { justify-content: flex-start; margin-bottom: 1rem; gap: .45rem; }
+.tmap__chips .filter-btn { min-height: 40px; padding: .35rem .85rem .35rem .45rem; font-size: .86rem; }
+.chip-num { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .2rem; border-radius: 50%; background: var(--clay); color: #fff; font-size: .75rem; font-weight: 700; }
+.tmap__chips .filter-btn[aria-pressed="true"] .chip-num { background: var(--gold); color: var(--ink); }
+.tmap__panel { min-height: 14rem; padding: 1.25rem; border-radius: var(--r-lg); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-1); }
+.tmap__prompt { margin: 0; color: var(--muted); }
+.tmap__panel .card { box-shadow: none; border: 0; background: transparent; }
+.tmap__panel .card__media { border-radius: var(--r-md); overflow: hidden; }
+.dest:target { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 900px) { .tmap { grid-template-columns: 1fr; } .tmap__map { position: static; } }
+.tmap > * { min-width: 0; }
+@media (max-width: 639px) { .tmap__chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; } }
+@media (max-width: 639px) { .pin .dot { r: 15px; } .pin .num { font-size: 16px; } }
